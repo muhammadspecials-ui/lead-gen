@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReActivate — Recruitment CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f5f5f7;
+  --white: #ffffff;
+  --border: #e2e2ea;
+  --text: #0d0d1a;
+  --sub: #5a5a78;
+  --muted: #9898b0;
+  --green: #059669; --green-bg: #ecfdf5; --green-border: #a7f3d0;
+  --amber: #d97706; --amber-bg: #fffbeb; --amber-border: #fcd34d;
+  --blue: #2563eb;  --blue-bg: #eff6ff;  --blue-border: #bfdbfe;
+  --red: #dc2626;   --red-bg: #fef2f2;   --red-border: #fecaca;
+  --purple: #7c3aed;--purple-bg: #f5f3ff;--purple-border: #ddd6fe;
+  --orange: #ea580c;--orange-bg: #fff7ed;--orange-border: #fed7aa;
+  --sh0: 0 1px 2px rgba(0,0,0,.05);
+  --sh1: 0 2px 8px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
+  --sh2: 0 8px 24px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);
+  --sh3: 0 20px 60px rgba(0,0,0,.10),0 8px 20px rgba(0,0,0,.06);
+  --r: 16px; --rsm: 10px; --rxs: 6px;
+}
+html { -webkit-font-smoothing: antialiased; font-size: 14px; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+/* NAV */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: var(--sh0);
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 36px; height: 36px; background: var(--text); border-radius: 10px; display: grid; place-items: center; font-size: 17px; color: white; flex-shrink: 0; }
+.logo-name { font-family: 'Instrument Serif', serif; font-size: 21px; letter-spacing: -.4px; }
+.logo-name em { font-style: italic; color: var(--green); }
+.nav-pills { display: flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+.nav-pill { padding: 5px 16px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--sub); font-family: 'DM Sans', sans-serif; transition: all .15s; }
+.nav-pill:hover { color: var(--text); background: rgba(0,0,0,.04); }
+.nav-pill.active { background: var(--white); color: var(--text); box-shadow: var(--sh0); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.live-badge { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: livePulse 2s infinite; }
+@keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+.icon-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--white); cursor: pointer; display: grid; place-items: center; font-size: 15px; transition: all .15s; color: var(--sub); }
+.icon-btn:hover { background: var(--bg); color: var(--text); }
+.icon-btn.spinning { animation: spin .5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* PAGE */
+.page { max-width: 1380px; margin: 0 auto; padding: 28px 28px 80px; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
+.stat { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 22px 22px 20px; box-shadow: var(--sh0); transition: box-shadow .2s,transform .2s; animation: fadeUp .45s ease both; }
+.stat:hover { box-shadow: var(--sh2); transform: translateY(-2px); }
+.stat:nth-child(1){animation-delay:.05s} .stat:nth-child(2){animation-delay:.10s} .stat:nth-child(3){animation-delay:.15s} .stat:nth-child(4){animation-delay:.20s}
+.stat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.stat-label { font-size: 12px; font-weight: 500; color: var(--sub); }
+.stat-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; }
+.stat-icon.green{background:var(--green-bg)} .stat-icon.amber{background:var(--amber-bg)} .stat-icon.blue{background:var(--blue-bg)} .stat-icon.purple{background:var(--purple-bg)}
+.stat-value { font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
+.stat-value.green{color:var(--green)} .stat-value.amber{color:var(--amber)} .stat-value.blue{color:var(--blue)} .stat-value.purple{color:var(--purple)}
+.stat-sub { font-size: 12px; color: var(--muted); }
+
+/* LAYOUT */
+.main-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+
+/* CARD */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh0); overflow: hidden; animation: fadeUp .5s ease .2s both; }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.card-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.card-title-ico { width: 28px; height: 28px; border-radius: 7px; background: var(--bg); display: grid; place-items: center; font-size: 13px; }
+.count-badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--bg); color: var(--sub); border: 1px solid var(--border); }
+
+/* FILTERS */
+.filters { display: flex; align-items: center; gap: 6px; padding: 12px 22px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.filter-btn { display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid transparent; background: none; color: var(--sub); font-family: 'DM Sans', sans-serif; transition: all .15s; white-space: nowrap; }
+.filter-btn:hover { background: var(--bg); color: var(--text); }
+.filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.fc { padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; background: rgba(255,255,255,.2); }
+.filter-btn:not(.active) .fc { background: var(--border); color: var(--sub); }
+
+/* SEARCH */
+.search-wrap { padding: 12px 22px; border-bottom: 1px solid var(--border); }
+.search-input { width: 100%; padding: 9px 14px 9px 36px; border: 1px solid var(--border); border-radius: var(--rsm); font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); outline: none; transition: border-color .15s,background .15s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239898b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.search-input:focus { border-color: var(--text); background: var(--white); }
+.search-input::placeholder { color: var(--muted); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead th { padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; background: var(--bg); border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; transition: color .15s; }
+thead th:hover { color: var(--text); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; animation: rowIn .3s ease both; }
+@keyframes rowIn { from{opacity:0} to{opacity:1} }
+tbody tr:hover { background: #fafafa; }
+tbody tr:last-child { border-bottom: none; }
+td { padding: 13px 16px; font-size: 13px; vertical-align: middle; }
+
+.contact-cell { display: flex; align-items: center; gap: 11px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0; }
+.contact-name { font-weight: 500; color: var(--text); margin-bottom: 1px; }
+.contact-email { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.company-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--sub); white-space: nowrap; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; border: 1px solid; }
+.badge .dot { width: 5px; height: 5px; border-radius: 50%; }
+.bp  { background:var(--bg);          color:var(--muted);   border-color:var(--border);         } .bp  .dot { background:var(--muted); }
+.b1  { background:var(--amber-bg);    color:var(--amber);   border-color:var(--amber-border);   } .b1  .dot { background:var(--amber); }
+.b2  { background:var(--orange-bg);   color:var(--orange);  border-color:var(--orange-border);  } .b2  .dot { background:var(--orange); }
+.b3  { background:var(--purple-bg);   color:var(--purple);  border-color:var(--purple-border);  } .b3  .dot { background:var(--purple); }
+.b4  { background:var(--red-bg);      color:var(--red);     border-color:var(--red-border);     } .b4  .dot { background:var(--red); }
+.br  { background:var(--green-bg);    color:var(--green);   border-color:var(--green-border);   } .br  .dot { background:var(--green); animation:livePulse 1.5s infinite; }
+.bc  { background:var(--bg);          color:var(--muted);   border-color:var(--border);         } .bc  .dot { background:var(--muted); }
+
+.seq-dots { display: flex; gap: 4px; align-items: center; }
+.sdot { width: 9px; height: 9px; border-radius: 3px; background: var(--border); transition: background .2s; }
+.sdot.sent { background: var(--amber); }
+.sdot.replied { background: var(--green); }
+
+.date-text { font-size: 12px; color: var(--sub); font-family: 'DM Mono', monospace; }
+
+.table-empty { text-align: center; padding: 56px 24px; color: var(--muted); }
+.loader { width: 26px; height: 26px; border: 2px solid var(--border); border-top-color: var(--text); border-radius: 50%; animation: spin .6s linear infinite; margin: 0 auto 12px; }
+
+/* TABLE FOOTER */
+.table-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--border); background: var(--bg); flex-wrap: wrap; }
+.table-footer-info { font-size: 12px; color: var(--muted); }
+.prog-wrap { flex: 1; min-width: 140px; max-width: 200px; }
+.prog-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.prog-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); border-radius: 99px; transition: width .8s ease; }
+.updated-text { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+/* SIDEBAR */
+.sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+/* LAUNCH */
+.launch-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh0); overflow: hidden; animation: fadeUp .5s ease .3s both; }
+.launch-card-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); }
+.launch-card-header h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.launch-card-header p { font-size: 12px; color: var(--sub); line-height: 1.6; }
+.launch-body { padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; }
+.wf-btn { width: 100%; padding: 13px 16px; border-radius: var(--rsm); border: 1px solid var(--border); background: var(--white); cursor: pointer; text-align: left; font-family: 'DM Sans', sans-serif; transition: all .15s; display: flex; align-items: center; gap: 12px; }
+.wf-btn:hover { transform: translateY(-1px); box-shadow: var(--sh2); }
+.wf-a:hover { border-color: var(--green-border); background: var(--green-bg); }
+.wf-b:hover { border-color: var(--blue-border); background: var(--blue-bg); }
+.wf-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+.wf-a .wf-ico { background: var(--green-bg); }
+.wf-b .wf-ico { background: var(--blue-bg); }
+.wf-info { flex: 1; }
+.wf-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.wf-desc { font-size: 11px; color: var(--sub); }
+.wf-arr { color: var(--muted); font-size: 16px; transition: transform .15s; }
+.wf-btn:hover .wf-arr { transform: translateX(3px); color: var(--text); }
+.wf-btn.loading .wf-arr { display: inline-block; animation: spin .5s linear infinite; }
+.wf-btn.success { border-color: var(--green-border) !important; background: var(--green-bg) !important; pointer-events: none; }
+.wf-btn.error   { border-color: var(--red-border) !important;   background: var(--red-bg) !important; }
+.launch-foot { padding: 12px 22px 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+/* ACTIVITY */
+.activity-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh0); animation: fadeUp .5s ease .4s both; overflow: hidden; }
+.activity-head { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+.activity-list { max-height: 280px; overflow-y: auto; }
+.act-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--border); transition: background .1s; animation: fadeUp .3s ease both; }
+.act-item:hover { background: var(--bg); }
+.act-item:last-child { border-bottom: none; }
+.act-ico { width: 30px; height: 30px; border-radius: 8px; background: var(--bg); display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+.act-msg { font-size: 12px; color: var(--text); line-height: 1.5; }
+.act-time { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+/* SHEET CARD */
+.sheet-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh0); padding: 18px 20px; animation: fadeUp .5s ease .5s both; }
+.sheet-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 12px; }
+.sheet-link-btn { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--rsm); text-decoration: none; color: var(--text); transition: all .15s; }
+.sheet-link-btn:hover { border-color: var(--green-border); background: var(--green-bg); box-shadow: var(--sh1); }
+.sheet-link-ico { font-size: 20px; }
+.sheet-link-info { flex: 1; }
+.sheet-link-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.sheet-link-sub { font-size: 11px; color: var(--muted); }
+.sheet-link-arr { color: var(--muted); font-size: 14px; }
+
+/* TOAST */
+#toast { position: fixed; bottom: 28px; right: 28px; padding: 14px 20px; border-radius: var(--rsm); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all .35s cubic-bezier(.34,1.56,.64,1); border: 1px solid; box-shadow: var(--sh3); max-width: 340px; pointer-events: none; }
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.success { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+#toast.error   { background: var(--red-bg);   border-color: var(--red-border);   color: var(--red);   }
+#toast.info    { background: var(--blue-bg);  border-color: var(--blue-border);  color: var(--blue);  }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .main-grid{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .sheet-card{grid-column:1/-1}
+}
+@media(max-width:860px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-pills{display:none}
+  .sidebar{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  nav{padding:0 16px}
+  .page{padding:16px 16px 60px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{padding:16px}
+  .stat-value{font-size:32px}
+  #toast{left:16px;right:16px;bottom:16px;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">⚡</div>
+    <div class="logo-name">Re<em>Activate</em></div>
+  </div>
+  <div class="nav-pills">
+    <button class="nav-pill active">Pipeline</button>
+    <button class="nav-pill">Analytics</button>
+  </div>
+  <div class="nav-right">
+    <div class="live-badge"><div class="live-dot"></div><span id="liveLabel">Live</span></div>
+    <button class="icon-btn" id="refreshBtn" onclick="loadData()" title="Refresh">↻</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-header"><span class="stat-label">Total Contacts</span><div class="stat-icon blue">👥</div></div>
+      <div class="stat-value blue" id="sTotal">—</div>
+      <div class="stat-sub" id="sTotalSub">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-header"><span class="stat-label">In Sequence</span><div class="stat-icon amber">📧</div></div>
+      <div class="stat-value amber" id="sSeq">—</div>
+      <div class="stat-sub" id="sSeqSub">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-header"><span class="stat-label">Replied 🔥</span><div class="stat-icon green">✅</div></div>
+      <div class="stat-value green" id="sReplied">—</div>
+      <div class="stat-sub" id="sRepliedSub">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-header"><span class="stat-label">Reply Rate</span><div class="stat-icon purple">📈</div></div>
+      <div class="stat-value purple" id="sRate">—</div>
+      <div class="stat-sub" id="sRateSub">—</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- TABLE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><div class="card-title-ico">📋</div>Contact Pipeline</div>
+        <span class="count-badge" id="tableCount">—</span>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All <span class="fc" id="fc-all">—</span></button>
+        <button class="filter-btn" onclick="setFilter('pending',this)">Pending <span class="fc" id="fc-pending">0</span></button>
+        <button class="filter-btn" onclick="setFilter('sequence',this)">In Sequence <span class="fc" id="fc-seq">0</span></button>
+        <button class="filter-btn" onclick="setFilter('replied',this)">🔥 Replied <span class="fc" id="fc-replied">0</span></button>
+        <button class="filter-btn" onclick="setFilter('complete',this)">Complete <span class="fc" id="fc-complete">0</span></button>
+      </div>
+
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" placeholder="Search by name, company, or role…" oninput="doFilter()">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortBy('name')">Contact ↕</th>
+              <th onclick="sortBy('company')">Company ↕</th>
+              <th onclick="sortBy('role')">Role ↕</th>
+              <th onclick="sortBy('status')">Status ↕</th>
+              <th>Sequence</th>
+              <th onclick="sortBy('date')">Last Email ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="6" class="table-empty"><div class="loader"></div>Loading from Google Sheets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <div class="table-footer-info" id="footInfo">—</div>
+        <div class="prog-wrap">
+          <div class="prog-labels"><span>Campaign progress</span><span id="progPct">0%</span></div>
+          <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        </div>
+        <div class="updated-text" id="updatedAt">—</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="launch-card">
+        <div class="launch-card-header">
+          <h3>Launch Campaign</h3>
+          <p>Send the initial reactivation email to all pending contacts.</p>
+        </div>
+        <div class="launch-body">
+          <button class="wf-btn wf-a" id="btnA" onclick="trigger('A')">
+            <div class="wf-ico">🚀</div>
+            <div class="wf-info">
+              <div class="wf-name">Start Reactivation</div>
+              <div class="wf-desc">Sends Email 1 to <strong id="pendingCount">—</strong> pending contacts</div>
+            </div>
+            <span class="wf-arr">→</span>
+          </button>
+        </div>
+        <div class="launch-foot">
+          Follow-up emails (2–4) are sent automatically by n8n every morning at 09:00. No action needed.
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-head">Activity Feed <span style="font-size:12px;color:var(--muted);font-weight:400;" id="actCount">—</span></div>
+        <div class="activity-list" id="actList">
+          <div class="act-item"><div class="act-ico">🤖</div><div><div class="act-msg">Mistral AI personalisation active</div><div class="act-time">Each email uniquely generated</div></div></div>
+          <div class="act-item"><div class="act-ico">⚡</div><div><div class="act-msg">4-email sequence configured</div><div class="act-time">Day 0 → 3 → 8 → 15</div></div></div>
+          <div class="act-item"><div class="act-ico">📅</div><div><div class="act-msg">Workflow B runs daily at 09:00</div><div class="act-time">Schedule trigger active</div></div></div>
+        </div>
+      </div>
+
+      <div class="sheet-card">
+        <div class="sheet-label">Data Source</div>
+        <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/17KtIwHUJG-9hp_pE1A3rmjflB7se9B7gdXE5depVKJQ/edit" target="_blank">
+          <div class="sheet-link-ico">📊</div>
+          <div class="sheet-link-info">
+            <div class="sheet-link-name">Reactivation CRM</div>
+            <div class="sheet-link-sub">Google Sheets · Live data</div>
+          </div>
+          <div class="sheet-link-arr">↗</div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const CFG = {
+  // Google Visualization API — CORS-safe, works from any browser
+  sheetId: '17KtIwHUJG-9hp_pE1A3rmjflB7se9B7gdXE5depVKJQ',
+  gid: '2011068441',
+  wha: 'https://hackathons.app.n8n.cloud/webhook/start-reactivation',
+  interval: 60000
+};
+
+let all = [], shown = [], curFilter = 'all', sortField = null, sortDir = 1, timer;
+
+/* ── LOAD ── */
+function loadData() {
+  document.getElementById('refreshBtn').classList.add('spinning');
+  document.getElementById('liveLabel').textContent = 'Syncing…';
+
+  // Remove previous script tag
+  const old = document.getElementById('gviz-script');
+  if (old) old.remove();
+
+  // Timeout — if no response in 8s, show error
+  const timeout = setTimeout(() => {
+    document.getElementById('refreshBtn').classList.remove('spinning');
+    onLoadError('Request timed out — sheet may not be published publicly');
+  }, 8000);
+
+  window.__gvizCallback = function(res) {
+    clearTimeout(timeout);
+    document.getElementById('refreshBtn').classList.remove('spinning');
+    try {
+      // gviz wraps data in res.table
+      const table = res.table;
+      if (!table || !table.cols || !table.cols.length) {
+        onLoadError('Sheet returned empty data'); return;
+      }
+
+      // Map column labels → field names
+      const headers = table.cols.map(c =>
+        (c.label || c.id || '').toLowerCase().trim().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'')
+      );
+
+      // Parse rows — gviz cells can be null for empty cells
+      all = (table.rows || []).map(row => {
+        const obj = {};
+        headers.forEach((h, i) => {
+          const cell = row.c ? row.c[i] : null;
+          obj[h] = (cell && cell.v !== null && cell.v !== undefined) ? String(cell.v) : '';
+        });
+        return obj;
+      }).filter(r => (r.id && r.id !== '') || (r.first_name && r.first_name !== ''));
+
+      if (!all.length) {
+        onLoadError('No rows found — check sheet has data and correct tab name'); return;
+      }
+
+      renderAll();
+      document.getElementById('updatedAt').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      document.getElementById('liveLabel').textContent = 'Live';
+      addAct('🔄', `Loaded ${all.length} contacts from sheet`, new Date().toLocaleTimeString());
+
+    } catch(e) {
+      onLoadError('Parse error: ' + e.message);
+    }
+  };
+
+  // Correct gviz JSONP URL — comma-separated tqx params
+  const url = `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?gid=${CFG.gid}&tqx=out:json,responseHandler:__gvizCallback`;
+
+  const script = document.createElement('script');
+  script.id = 'gviz-script';
+  script.src = url;
+  script.onerror = () => {
+    clearTimeout(timeout);
+    document.getElementById('refreshBtn').classList.remove('spinning');
+    onLoadError('Network error — cannot reach Google Sheets');
+  };
+  document.head.appendChild(script);
+}
+
+function onLoadError(msg) {
+  document.getElementById('liveLabel').textContent = 'Offline';
+  toast(msg, 'error');
+  document.getElementById('tbody').innerHTML = `<tr><td colspan="6" class="table-empty">
+    <div style="font-size:28px;margin-bottom:12px">⚠️</div>
+    <strong style="font-size:14px">${msg}</strong><br><br>
+    <span style="font-size:12px;color:var(--muted);line-height:1.8">
+      Fix: In Google Sheets → <strong>File → Share → Publish to web</strong><br>
+      Select the <strong>Reactivation CRM</strong> sheet tab → click <strong>Publish</strong>
+    </span><br>
+    <button onclick="loadData()" style="margin-top:16px;padding:8px 20px;background:var(--text);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:DM Sans,sans-serif;font-size:13px;font-weight:500;">
+      ↻ Try Again
+    </button>
+  </td></tr>`;
+}
+
+
+/* ── RENDER ── */
+function renderAll() { updateStats(); updateCounts(); doFilter(); }
+
+/* ── STATS ── */
+function updateStats() {
+  const total = all.length;
+  const replied = all.filter(isReplied).length;
+  const seq = all.filter(inSeq).length;
+  const pending = all.filter(isPending).length;
+  const rate = total ? Math.round(replied/total*100) : 0;
+  anim('sTotal', total); anim('sSeq', seq); anim('sReplied', replied);
+  document.getElementById('sRate').textContent = rate+'%';
+  document.getElementById('sTotalSub').textContent = `${pending} pending · ${total-pending} contacted`;
+  document.getElementById('sSeqSub').textContent = 'across all 4 email stages';
+  document.getElementById('sRepliedSub').textContent = replied ? `🔥 ${replied} hot lead${replied>1?'s':''} to follow up` : 'No replies yet';
+  document.getElementById('sRateSub').textContent = `from ${total} total contacts`;
+  document.getElementById('pendingCount').textContent = pending;
+  const pct = total ? Math.round((total-pending)/total*100) : 0;
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progPct').textContent = pct+'%';
+}
+
+function anim(id, target) {
+  const el = document.getElementById(id);
+  const start = parseInt(el.textContent)||0; const dur=500; const s=Date.now();
+  const tick = () => { const p=Math.min((Date.now()-s)/dur,1); el.textContent=Math.round(start+(target-start)*easeOut(p)); if(p<1)requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function easeOut(t){return 1-Math.pow(1-t,3);}
+
+/* ── COUNTS ── */
+function updateCounts() {
+  document.getElementById('fc-all').textContent = all.length;
+  document.getElementById('fc-pending').textContent = all.filter(isPending).length;
+  document.getElementById('fc-seq').textContent = all.filter(inSeq).length;
+  document.getElementById('fc-replied').textContent = all.filter(isReplied).length;
+  document.getElementById('fc-complete').textContent = all.filter(isComplete).length;
+  document.getElementById('tableCount').textContent = all.length+' contacts';
+  document.getElementById('actCount').textContent = all.filter(isReplied).length+' replies';
+}
+
+/* ── HELPERS ── */
+const isPending  = c => (c.status||'').toLowerCase() === 'pending';
+const isReplied  = c => (c.replied||'').toUpperCase()==='TRUE'||(c.status||'').toLowerCase()==='replied';
+const isComplete = c => (c.status||'').toLowerCase()==='sequence_complete';
+const inSeq      = c => ['email_1_sent','email_2_sent','email_3_sent','email_4_sent'].includes((c.status||'').toLowerCase());
+
+function badgeClass(c) {
+  const s=(c.status||'').toLowerCase();
+  if(isReplied(c))return'br'; if(s==='email_1_sent')return'b1'; if(s==='email_2_sent')return'b2';
+  if(s==='email_3_sent')return'b3'; if(s==='email_4_sent')return'b4'; if(s==='sequence_complete')return'bc'; return'bp';
+}
+function badgeLabel(c) {
+  const s=(c.status||'').toLowerCase();
+  if(isReplied(c))return'🔥 Replied'; if(s==='email_1_sent')return'Email 1 Sent'; if(s==='email_2_sent')return'Follow-up Sent';
+  if(s==='email_3_sent')return'Teaser Sent'; if(s==='email_4_sent')return'Final Email'; if(s==='sequence_complete')return'Complete'; return'Pending';
+}
+
+/* ── FILTER ── */
+function setFilter(f, el) {
+  curFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); doFilter();
+}
+
+function doFilter() {
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  shown = all.filter(c => {
+    const ok = curFilter==='all'||(curFilter==='pending'&&isPending(c))||(curFilter==='sequence'&&inSeq(c))||(curFilter==='replied'&&isReplied(c))||(curFilter==='complete'&&isComplete(c));
+    if(!ok) return false;
+    if(!q) return true;
+    return (c.first_name||'').toLowerCase().includes(q)||(c.last_name||'').toLowerCase().includes(q)||(c.email||'').toLowerCase().includes(q)||(c.company||'').toLowerCase().includes(q)||(c.role||'').toLowerCase().includes(q);
+  });
+  if(sortField) doSort();
+  renderTable();
+}
+
+/* ── SORT ── */
+function sortBy(f) { if(sortField===f)sortDir*=-1;else{sortField=f;sortDir=1;} doSort(); renderTable(); }
+function doSort() {
+  shown.sort((a,b)=>{
+    let va,vb;
+    if(sortField==='name'){va=`${a.first_name} ${a.last_name}`;vb=`${b.first_name} ${b.last_name}`;}
+    else if(sortField==='date'){va=a.email_1_date||a.last_contact||'';vb=b.email_1_date||b.last_contact||'';}
+    else{va=a[sortField]||'';vb=b[sortField]||'';}
+    return va.localeCompare(vb)*sortDir;
+  });
+}
+
+/* ── RENDER TABLE ── */
+function renderTable() {
+  const tb = document.getElementById('tbody');
+  if(!shown.length){ tb.innerHTML=`<tr><td colspan="6" class="table-empty"><div style="font-size:28px;margin-bottom:8px">🔍</div>No contacts match</td></tr>`; document.getElementById('footInfo').textContent='0 contacts'; return; }
+  tb.innerHTML = shown.map((c,i)=>{
+    const init=((c.first_name||'')[0]||'').toUpperCase()+((c.last_name||'')[0]||'').toUpperCase();
+    const hue=(c.first_name||'A').charCodeAt(0)*13%360;
+    const s1=(c.email_1_sent||'').toUpperCase()==='TRUE';
+    const s2=(c.email_2_sent||'').toUpperCase()==='TRUE';
+    const s3=(c.email_3_sent||'').toUpperCase()==='TRUE'||['email_3_sent','email_4_sent','sequence_complete'].includes((c.status||'').toLowerCase());
+    const s4=(c.email_4_sent||'').toUpperCase()==='TRUE'||['email_4_sent','sequence_complete'].includes((c.status||'').toLowerCase());
+    const rep=isReplied(c);
+    const dc=d=>rep?'replied':(d?'sent':'');
+    const rawDate=c.email_1_date||c.last_contact||'';
+    let fmtDate='—';
+    try{ if(rawDate) fmtDate=new Date(rawDate).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'2-digit'}); }catch{}
+    return `<tr style="animation-delay:${i*.025}s">
+      <td><div class="contact-cell"><div class="avatar" style="background:hsl(${hue},38%,32%)">${init}</div><div><div class="contact-name">${c.first_name||''} ${c.last_name||''}</div><div class="contact-email">${c.email||''}</div></div></div></td>
+      <td><span class="company-tag">🏢 ${c.company||'—'}</span></td>
+      <td style="color:var(--sub);white-space:nowrap">${c.role||'—'}</td>
+      <td><span class="badge ${badgeClass(c)}"><span class="dot"></span>${badgeLabel(c)}</span></td>
+      <td><div class="seq-dots"><div class="sdot ${dc(s1)}" title="Email 1"></div><div class="sdot ${dc(s2)}" title="Follow-up"></div><div class="sdot ${dc(s3)}" title="Teaser"></div><div class="sdot ${dc(s4)}" title="Final"></div></div></td>
+      <td><span class="date-text">${fmtDate}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('footInfo').textContent = `Showing ${shown.length} of ${all.length} contacts`;
+}
+
+/* ── TRIGGER ── */
+async function trigger(wf) {
+  const btn = document.getElementById('btnA');
+  btn.classList.add('loading'); btn.querySelector('.wf-arr').textContent='↻'; btn.disabled=true;
+  try {
+    const res = await fetch(CFG.wha, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({source:'dashboard',ts:new Date().toISOString()})});
+    if (!res.ok) throw new Error('HTTP '+res.status);
+    let data={}; try{data=await res.json();}catch{}
+    btn.classList.remove('loading'); btn.classList.add('success'); btn.querySelector('.wf-arr').textContent='✓';
+    toast(`🚀 Campaign launched! Emails are being personalised and sent.`, 'success');
+    addAct('🚀', `Reactivation campaign launched`, new Date().toLocaleTimeString());
+    setTimeout(()=>{ btn.classList.remove('success'); btn.querySelector('.wf-arr').textContent='→'; btn.disabled=false; setTimeout(loadData,3000); }, 4000);
+  } catch(e) {
+    btn.classList.remove('loading'); btn.classList.add('error'); btn.querySelector('.wf-arr').textContent='!';
+    setTimeout(()=>{ btn.classList.remove('error'); btn.querySelector('.wf-arr').textContent='→'; btn.disabled=false; }, 3000);
+    toast('Could not reach n8n — is Workflow A active?', 'error');
+  }
+}
+
+/* ── ACTIVITY ── */
+function addAct(ico, msg, time) {
+  const list=document.getElementById('actList');
+  const el=document.createElement('div'); el.className='act-item';
+  el.innerHTML=`<div class="act-ico">${ico}</div><div><div class="act-msg">${msg}</div><div class="act-time">${time}</div></div>`;
+  list.prepend(el);
+  while(list.children.length>10) list.removeChild(list.lastChild);
+  document.getElementById('actCount').textContent=list.children.length+' events';
+}
+
+/* ── TOAST ── */
+let tt;
+function toast(msg,type='success'){
+  const t=document.getElementById('toast'); clearTimeout(tt);
+  t.className='toast '+type; t.innerHTML=`<span>${{success:'✅',error:'❌',info:'ℹ️'}[type]||'💬'}</span><span>${msg}</span>`; t.classList.add('show');
+  tt=setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+/* ── INIT ── */
+loadData();
+timer = setInterval(loadData, CFG.interval);
+</script>
+</body>
+</html>
